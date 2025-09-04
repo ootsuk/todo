@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-app">
+        <h1>Todo List</h1>
+        
+        <!-- タスク追加フォーム -->
+        <form id="add-task-form" class="add-task-form">
+            <input type="text" id="new-task-input" placeholder="新しいタスクを追加..." required>
+            <input type="date" id="new-task-due-date" title="期限日">
+            <select id="new-task-priority" title="優先度">
+                <option value="high">高</option>
+                <option value="medium" selected>中</option>
+                <option value="low">低</option>
+            </select>
+            <button type="submit">+</button>
+        </form>
+
+        <!-- タスクリスト（JavaScriptによって動的に生成されます） -->
+        <ul id="todo-list" class="todo-list">
+            <!-- ここにタスクが挿入されます -->
+        </ul>
+    </div>
+
+    <!-- JavaScriptファイルへのリンク -->
+    <script src="app.js"></script>
+</body>
+</html>

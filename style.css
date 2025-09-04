@@ -1,0 +1,248 @@
+/* style.css */
+
+/* --- 基本設定 --- */
+:root {
+    --bg-color: #f4f7f9;
+    --app-bg-color: #ffffff;
+    --text-color: #333;
+    --text-color-light: #999;
+    --border-color: #e0e0e0;
+    --accent-color: #4a90e2;
+    --danger-color: #d9534f;
+    --warning-color: #f0ad4e;
+    --success-color: #5cb85c;
+}
+
+/* --- アニメーション --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: scaleY(1); }
+    to { opacity: 0; transform: scaleY(0); height: 0; padding-top: 0; padding-bottom: 0; margin: 0; border: 0; }
+}
+
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+.fade-out { animation: fadeOut 0.3s ease forwards; }
+
+/* ドラッグ中のスタイル */
+.dragging { opacity: 0.5; background: #cce5ff; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* --- アプリ全体のコンテナ --- */
+.todo-app {
+    background-color: var(--app-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 600px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+/* --- タスク追加フォーム --- */
+.add-task-form {
+    display: flex;
+    margin-bottom: 24px;
+}
+
+.add-task-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.add-task-form input[type="date"] {
+    padding: 0 8px;
+    margin-left: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.add-task-form select {
+    padding: 0 12px;
+    margin-left: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 14px;
+    outline: none;
+    -webkit-appearance: none; /* Safari, Chrome */
+    -moz-appearance: none; /* Firefox */
+}
+
+.add-task-form input[type="text"]:focus {
+    border-color: var(--accent-color);
+}
+
+.add-task-form button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0 20px;
+    margin-left: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-task-form button:hover {
+    background-color: #3a7bc8;
+}
+
+/* --- タスクリスト --- */
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- 各タスクアイテム --- */
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+.todo-item:hover {
+    background-color: #f9f9f9;
+}
+
+/* タスクのラベル（タイトル） */
+.todo-item label {
+    flex-grow: 1;
+    margin: 0 12px;
+    cursor: pointer;
+    transition: color 0.3s, text-decoration 0.3s;
+}
+
+/* 期限日表示 */
+.due-date {
+    font-size: 12px;
+    color: var(--text-color-light);
+    margin-left: auto; /* 右端に配置 */
+    padding: 2px 6px;
+}
+
+/* 優先度インジケーター */
+.priority-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0; /* コンテナが縮んでも円を維持 */
+}
+.priority-high {
+    background-color: var(--danger-color);
+}
+.priority-medium {
+    background-color: var(--warning-color);
+}
+.priority-low {
+    background-color: var(--success-color);
+}
+
+/* 編集中の入力欄 */
+.todo-item .edit-input {
+    flex-grow: 1;
+    margin: 0 12px;
+    padding: 4px 8px;
+    font-size: 16px;
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    outline: none;
+    font-family: inherit;
+}
+
+/* チェックボックス */
+.todo-item input[type="checkbox"] {
+    /* 見た目をカスタムする場合、より複雑なCSSが必要になるため、ここでは標準のスタイルを活かします */
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+}
+
+/* 削除ボタン */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.delete-btn:hover {
+    color: var(--danger-color);
+    background-color: #fbebeb;
+}
+
+/* --- 完了済みタスクのスタイル --- */
+.todo-item.completed label {
+    color: var(--text-color-light);
+    text-decoration: line-through;
+}
+
+.todo-item.completed .due-date {
+    text-decoration: line-through;
+}
+
+/* 期限切れタスクのスタイル */
+.todo-item.overdue .due-date {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+/* --- レスポンシブ対応 --- */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    .todo-app {
+        padding: 16px;
+    }
+    .todo-item {
+        padding: 12px 4px;
+    }
+}
